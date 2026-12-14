@@ -1,0 +1,32 @@
+services:
+  spark-tts:
+    build: .
+    container_name: spark-tts-khmer
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    environment:
+      - |
+        MODELS_JSON=[
+          {
+            "id": "v1",
+            "label": "Spark-TTS Khmer v1 (Original)",
+            "repo_id": "InnocentKheang/spark-tts-khmer",
+            "default_speaker": "",
+            "description": "Original full fine-tune"
+          },
+          {
+            "id": "v2",
+            "label": "Spark-TTS Khmer v2 (Tuned)",
+            "repo_id": "InnocentKheang/spark-tts-khmer-v2",
+            "default_speaker": "",
+            "description": "v2 fine-tune with khmer-nltk & cosine LR"
+          }
+        ]
+      - DEFAULT_MODEL_ID=v1
+      - DEVICE=auto
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
